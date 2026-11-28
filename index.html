@@ -878,6 +878,170 @@
     .about-lead{ font-size:20px !important; }
     .proj-row{ scroll-margin-top:72px; }
   }
+
+  /* ================= TELEFON v2 ================= */
+  .pd-toggle{ display:none; }
+  @media (max-width:760px){
+    .m-cards-wrap{ margin-top:0 !important; padding-top:18px; }
+    .m-cards-hint{ font-size:15px !important; padding-bottom:12px !important; }
+    .m-card{ flex:0 0 46vw !important; max-width:220px !important; }
+    #about{ padding-top:36px !important; }
+    #projects, #experience, #tech, #process, #education, #certificates, #contact{ padding-top:56px !important; padding-bottom:56px !important; }
+
+    .proj-rows{ gap:22px !important; }
+    .proj-row{ display:grid !important; grid-template-columns:34% minmax(0,1fr); column-gap:14px; row-gap:0; align-items:start;
+      background:var(--bg2); border:1px solid var(--line-soft); border-radius:14px; padding:14px; transform:none !important; }
+    .proj-row:nth-child(even){ flex-direction:unset; }
+    .proj-body{ display:contents; }
+    .proj-media.portrait{ grid-column:1; grid-row:1 / span 4; width:100% !important; max-width:none !important; align-self:start; margin:0 !important; }
+    .proj-meta, .proj-title, .proj-tagline{ grid-column:2; }
+    .proj-meta{ gap:6px !important; margin-bottom:6px !important; }
+    .proj-status{ font-size:10.5px !important; padding:2px 8px !important; }
+    .proj-index{ font-size:11px !important; }
+    .proj-title{ font-size:19px !important; line-height:1.2 !important; margin-bottom:6px !important; }
+    .proj-tagline{ font-size:15px !important; margin:0 !important; line-height:1.35 !important; }
+    .pd-toggle{ grid-column:2; display:inline-flex; align-items:center; gap:6px; justify-self:start; margin-top:10px; min-height:36px; padding:0 14px;
+      font:600 13px/1 Inter, system-ui, sans-serif; color:var(--bg); background:var(--amber); border:none; border-radius:100px; cursor:pointer; }
+    .pd-toggle::after{ content:"▾"; transition:transform .25s ease; }
+    .proj-row.open .pd-toggle::after{ transform:rotate(180deg); }
+    .proj-row .pblock, .proj-row .proj-impact, .proj-row > .proj-body > .proj-tags{ grid-column:1 / -1; }
+    .proj-row .pblock{ display:none; margin:14px 0 0 !important; }
+    .proj-row.open .pblock{ display:block; }
+    .proj-row .proj-impact{ margin:14px 0 10px !important; font-size:14px !important; }
+    .pblock p, .pb-feats li{ font-size:15px !important; }
+    .proj-tags span{ font-size:11.5px !important; padding:4px 8px !important; }
+    .pg-desc{ font-size:15px !important; }
+
+    .skill-cloud span{ font-size:13px !important; padding:6px 11px !important; }
+    .tl-bullets li{ font-size:15px !important; }
+  }
+
+  @media (max-width:760px){
+    .m-cards-wrap{ background:var(--bg); }
+    .scene::after{ height:38% !important; background:linear-gradient(to top, var(--bg) 0%, rgba(11,13,16,0.6) 45%, rgba(11,13,16,0) 100%) !important; }
+    #about{ background:var(--bg) !important; }
+  }
+
+  /* ================= TELEFON v3 (yeniden tasarım) ================= */
+  .m-hero, .m-dock, .m-dots{ display:none; }
+  @media (max-width:760px){
+    body{ padding-bottom:78px; }
+    .scene{ display:none !important; }
+    .m-hero{ display:block; position:relative; overflow:hidden; padding:34px 22px 26px; }
+    .m-hero-bg{ position:absolute; inset:0; background:url(images/hero.jpg) center 35%/cover; opacity:.28; filter:blur(2px) saturate(1.1); transform:scale(1.08); }
+    .m-hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(11,13,16,.35) 0%, rgba(11,13,16,.75) 55%, var(--bg) 100%); }
+    .m-hero-inner{ position:relative; z-index:1; }
+    .m-badge{ display:inline-flex; align-items:center; gap:8px; font:700 12px/1 Inter, system-ui, sans-serif; color:#5ecb8a; padding:7px 12px; border-radius:100px; background:rgba(94,203,138,.1); border:1px solid rgba(94,203,138,.35); }
+    .m-badge span{ width:7px; height:7px; border-radius:50%; background:#5ecb8a; box-shadow:0 0 0 0 rgba(94,203,138,.6); animation:pulseDot 2s infinite; }
+    .m-name{ margin:18px 0 6px; font-family:'Cormorant Garamond', serif; font-weight:600; font-size:46px; line-height:1; letter-spacing:-.01em; color:var(--ink); }
+    .m-name em{ color:var(--amber); font-style:italic; }
+    .m-role{ margin:0 0 14px; font:600 15px/1.3 Inter, system-ui, sans-serif; color:var(--cyan); }
+    .m-pitch{ margin:0 0 20px; font-size:17px; line-height:1.55; color:var(--ink-dim); max-width:32ch; }
+    .m-stats{ display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--line-soft); border-radius:14px; background:rgba(18,21,26,.7); margin-bottom:18px; }
+    .m-stats div{ padding:12px 6px; text-align:center; }
+    .m-stats div + div{ border-left:1px solid var(--line-soft); }
+    .m-stats b{ display:block; font-family:'Cormorant Garamond', serif; font-size:26px; line-height:1.1; color:var(--amber); }
+    .m-stats span{ font-size:12px; color:var(--ink-faint); }
+    .m-ctas{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .m-btn{ display:flex; align-items:center; justify-content:center; min-height:48px; border-radius:12px; font:700 15px/1 Inter, system-ui, sans-serif; text-decoration:none; color:var(--ink); border:1px solid var(--line); background:rgba(255,255,255,.03); }
+    .m-btn.primary{ background:var(--amber); color:#0b0d10; border-color:var(--amber); }
+
+    .m-cards-wrap{ padding-top:8px !important; }
+    .m-cards-hint{ display:flex; align-items:baseline; justify-content:space-between; padding:0 22px 12px !important; }
+    .m-cards-hint b{ font:700 16px/1 Inter, system-ui, sans-serif; color:var(--ink); }
+    .m-count{ font:600 13px/1 'JetBrains Mono', monospace; color:var(--ink-faint); }
+    .m-count i{ font-style:normal; } .m-count i:first-child{ color:var(--amber); }
+    .m-cards{ padding:4px 22px 14px !important; gap:12px !important; scroll-padding:0 22px; }
+    .m-card{ flex:0 0 58vw !important; max-width:240px !important; scroll-snap-align:start !important; }
+    .m-dots{ display:flex; justify-content:center; gap:6px; padding:2px 0 8px; }
+    .m-dots i{ width:6px; height:6px; border-radius:6px; background:rgba(244,239,230,.25); transition:width .25s ease, background .25s ease; }
+    .m-dots i.on{ width:20px; background:var(--amber); }
+
+    /* hakkımda: tekrarları gizle, sade */
+    .intro-badge, .intro-ctas, .about-flex .stat-row, .intro-title{ display:none !important; }
+    #about .role-line{ display:none; }
+    #about .about-lead{ font-size:19px !important; line-height:1.5 !important; }
+    #about > .container::before{ content:"Hakkımda"; display:block; font:700 13px/1 Inter, system-ui, sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--amber); margin-bottom:14px; }
+
+    /* yatay kaydırmalı şeritler */
+    .skill-cloud, .tech-grid, .step-grid, .cert-grid{
+      display:flex !important; flex-wrap:nowrap !important; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none;
+      margin:0 -22px !important; padding:4px 22px 14px !important; gap:12px !important; grid-template-columns:none !important; }
+    .skill-cloud::-webkit-scrollbar, .tech-grid::-webkit-scrollbar, .step-grid::-webkit-scrollbar, .cert-grid::-webkit-scrollbar{ display:none; }
+    .skill-cloud{ display:grid !important; grid-auto-flow:column; grid-template-rows:repeat(3,auto); grid-template-columns:none !important; justify-content:start; gap:8px !important; }
+    .skill-cloud span{ white-space:nowrap; }
+    .skill-block{ padding:18px 22px !important; overflow:hidden; }
+    .tech-panel-card{ flex:0 0 78vw; max-width:320px; scroll-snap-align:start; transform:none !important; }
+    .step{ flex:0 0 72vw; max-width:300px; scroll-snap-align:start; transform:none !important; }
+    .cert-card{ flex:0 0 80vw; max-width:330px; scroll-snap-align:start; transform:none !important; }
+    .tech-grid > *, .step-grid > *, .cert-grid > *{ opacity:1 !important; }
+    #tech .container, #process .container, #certificates .container, #about .container{ overflow:hidden; }
+    .swipe-note{ display:block; margin:-4px 0 12px; font-size:12.5px; color:var(--ink-faint); }
+
+    /* başlıklar */
+    .section-title{ font-size:34px !important; line-height:1.1 !important; }
+    .section-eyebrow{ font-size:12px !important; letter-spacing:.06em; text-transform:uppercase; }
+
+    /* proje kartları: daha rafine */
+    .proj-row{ background:linear-gradient(160deg, rgba(255,255,255,.035), rgba(255,255,255,0) 60%), var(--bg2) !important; border-radius:16px !important; padding:14px !important; }
+    .proj-title{ font-family:Inter, system-ui, sans-serif !important; font-weight:700 !important; font-size:17px !important; letter-spacing:-.01em; }
+    .proj-tagline{ font-family:Inter, system-ui, sans-serif !important; font-style:normal !important; font-size:13.5px !important; color:var(--ink-dim) !important; }
+    .proj-impact{ background:rgba(232,162,92,.07) !important; border-left-width:2px !important; border-radius:10px !important; }
+    .pd-toggle{ background:transparent !important; color:var(--amber) !important; border:1px solid rgba(232,162,92,.5) !important; }
+    .pg-title{ font-size:24px !important; }
+    .proj-group{ padding-left:14px !important; }
+
+    /* deneyim */
+    .tl-item{ background:var(--bg2); border:1px solid var(--line-soft); border-radius:16px; padding:18px 16px 18px 18px !important; }
+    .timeline{ display:flex; flex-direction:column; gap:14px; }
+    .timeline::before{ display:none !important; }
+    .tl-item::before{ display:none !important; }
+
+    /* alt sabit iletişim çubuğu */
+    .m-dock{ display:flex; align-items:center; gap:8px; position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:60;
+      padding:8px; border-radius:18px; background:rgba(18,21,26,.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+      border:1px solid var(--line-soft); box-shadow:0 18px 40px -12px rgba(0,0,0,.7); transform:translateY(160%) !important; opacity:0; pointer-events:none; transition:transform .35s ease, opacity .3s ease; }
+    .m-dock.show{ transform:none !important; opacity:1; pointer-events:auto; }
+    .m-dock a{ display:flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:12px; color:var(--ink); background:rgba(255,255,255,.05); }
+    .m-dock svg{ width:21px; height:21px; }
+    .m-dock .dock-cta{ flex:1; width:auto; font:700 15px/1 Inter, system-ui, sans-serif; text-decoration:none; color:#0b0d10; background:var(--amber); }
+  }
+  .swipe-note{ display:none; }
+
+  /* ---- telefon: kesik görünümleri düzelt ---- */
+  @media (max-width:760px){
+    .skill-cloud{ display:flex !important; flex-wrap:wrap !important; overflow:visible !important; margin:0 !important; padding:0 !important; gap:7px !important; grid-auto-flow:unset; grid-template-rows:none !important; }
+    .skill-cloud span{ white-space:normal; font-size:12.5px !important; padding:6px 10px !important; }
+    .skill-block{ overflow:visible; }
+    .tech-grid, .step-grid, .cert-grid, .m-cards{
+      -webkit-mask-image:linear-gradient(to right, #000 0, #000 calc(100% - 34px), transparent 100%);
+              mask-image:linear-gradient(to right, #000 0, #000 calc(100% - 34px), transparent 100%); }
+    .tech-panel-card{ flex-basis:80vw; }
+    .cert-card{ flex-basis:80vw; }
+    .step{ flex-basis:70vw; }
+    .swipe-note{ display:flex !important; align-items:center; gap:6px; color:var(--cyan) !important; font-weight:600; }
+  }
+
+  /* ---- telefon: şeritlerde yarım kart yok ---- */
+  @media (max-width:760px){
+    .tech-grid, .step-grid, .cert-grid, .m-cards{ -webkit-mask-image:none !important; mask-image:none !important; }
+    .m-cards{ gap:22px !important; padding:4px 22px 14px !important; scroll-padding-left:22px; }
+    .m-card{ flex:0 0 calc((100vw - 66px) / 2) !important; max-width:none !important; scroll-snap-align:start !important; }
+    .tech-grid, .step-grid, .cert-grid{ gap:22px !important; scroll-padding-left:22px; }
+    .tech-panel-card, .step, .cert-card{ flex:0 0 calc(100vw - 44px) !important; max-width:none !important; scroll-snap-align:start !important; scroll-snap-stop:always; }
+  }
+
+  /* ---- temel yetkinlikler: gruplu ---- */
+  .skill-groups{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; }
+  @media (max-width:1000px){ .skill-groups{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+  @media (max-width:560px){ .skill-groups{ grid-template-columns:1fr; gap:10px; } }
+  .sg{ display:flex; gap:14px; align-items:flex-start; padding:18px; border-radius:12px; background:rgba(11,13,16,0.55); border:1px solid var(--line-soft); transition:border-color .25s ease, transform .25s ease; }
+  .sg:hover{ border-color:var(--amber); transform:translateY(-3px); }
+  .sg-ico{ flex:0 0 38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:17px; color:var(--amber); background:rgba(232,162,92,0.12); }
+  .sg:nth-child(even) .sg-ico{ color:var(--cyan); background:rgba(94,203,232,0.12); }
+  .sg h4{ margin:2px 0 6px; font:700 16px/1.25 Inter, system-ui, sans-serif; color:var(--ink); }
+  .sg p{ margin:0; font-size:14px; line-height:1.55; color:var(--ink-dim); }
+  @media (max-width:760px){ .skill-block{ padding:18px 16px !important; } .sg{ padding:14px; } .sg h4{ font-size:15px; } .sg p{ font-size:13.5px; } }
 </style>
 </head>
 <body>
@@ -910,11 +1074,12 @@
     <div class="nav-inner">
       <div class="nav-mark">AK<span class="dot">.</span></div>
       <div class="nav-links">
+      
         <a href="#about">Hakkımda</a>
+        <a href="#education">Eğitim</a>
         <a href="#projects">Projeler</a>
         <a href="#experience">Deneyim</a>
         <a href="#tech">Teknolojiler</a>
-        <a href="#education">Eğitim</a>
         <a href="#certificates">Sertifikalar</a>
         <a href="#contact">İletişim</a>
       </div>
@@ -941,8 +1106,26 @@
   </div>
 
 
+  <section class="m-hero" aria-label="Giriş">
+    <div class="m-hero-bg"></div>
+    <div class="m-hero-inner">
+      <div class="m-badge"><span></span>Yeni fırsatlara açığım</div>
+      <h1 class="m-name">Aleyna <em>Kapusuz</em></h1>
+      <p class="m-role">Yapay Zekâ &amp; Yazılım Mühendisi</p>
+      <p class="m-pitch">Yapay zekâyı web ve mobil uygulamalarla gerçek kullanıcılara ulaştırıyorum.</p>
+      <div class="m-stats">
+        <div><b>20+</b><span>Proje</span></div>
+        <div><b>14</b><span>Canlıda</span></div>
+        <div><b>%92</b><span>Doğruluk</span></div>
+      </div>
+      <div class="m-ctas">
+        <a class="m-btn primary" href="#projects">Projeleri gör</a>
+        <a class="m-btn" href="#contact">İletişim</a>
+      </div>
+    </div>
+  </section>
   <div class="m-cards-wrap">
-    <div class="m-cards-hint">Projeler <span>kaydır →</span></div>
+    <div class="m-cards-hint"><b>Öne çıkan projeler</b><span class="m-count"><i id="mIdx">1</i> / <i id="mTot">6</i></span></div>
     <div class="m-cards">
       <a class="m-card" href="#proj-tubitak"><img src="images/card1.webp" alt="Yüz Tanıma Modellerinin Karşılaştırmalı Analizi — TÜBİTAK Projesi" loading="lazy"></a>
       <a class="m-card" href="#proj-platform"><img src="images/card2.webp" alt="Yapay Zekâ Destekli Üretim Yönetim Platformu" loading="lazy"></a>
@@ -951,6 +1134,7 @@
       <a class="m-card" href="#proj-lojistik"><img src="images/card6.webp" alt="Otomatik Plaka Tanıma ve Lojistik Süreç Takip (ALPR) Sistemi" loading="lazy"></a>
       <a class="m-card" href="#proj-oee"><img src="images/card7.webp" alt="OEE &amp; Verimlilik Analitiği" loading="lazy"></a>
     </div>
+    <div class="m-dots" id="mDots"></div>
   </div>
 
   <!-- ================= HAKKIMDA ================= -->
@@ -964,8 +1148,8 @@
         <div class="about-lead-wrap reveal">
           <div class="role-line">Aleyna Kapusuz · Yapay Zekâ &amp; Yazılım Mühendisi</div>
           <div class="role-chips"><span>Yapay Zekâ &amp; Bilgisayarlı Görü</span><span>Web Uygulamaları</span><span>Mobil Uygulamalar</span><span>Backend &amp; Veritabanı</span><span>Yazılım Mimarisi</span></div>
-          <p class="about-lead">Bir ihtiyacı alıp onu her gün kullanılan bir uygulamaya dönüştürüyorum: <b>yapay zekâ modeli, web arayüzü, mobil uygulama ve veritabanı</b> dahil, ilk fikirden canlıya alıma kadar.</p>
-          <p class="about-sub">Gedik Piliç'te sahadaki kameralardan anlık veri alan, Zebra el terminalleriyle çalışan, ekipleri sohbet ve sesli aramayla birbirine bağlayan bir yazılım platformu ve bu platform üzerinde altı uygulama geliştirdim. .NET ve Python ile backend, JavaScript ile web arayüzü, .NET Android ile mobil uygulama ve SQL Server ile veri katmanını tasarlıyorum; YOLO ve OCR modellerini bu uygulamaların içine yerleştiriyorum.</p>
+          <p class="about-lead">Fikirleri, her gün kullanılan ve ölçülebilir değer üreten uygulamalara dönüştürüyorum. <b>Yapay zekâ modelini, web arayüzünü, mobil uygulamayı ve veritabanını</b> tek bir bütün olarak tasarlıyor; ilk fikirden canlıya alıma kadar sürecin her adımında yer alıyorum.</p>
+          <p class="about-sub">Bilgisayarlı görü, nesne tespiti, OCR ve LLM tabanlı çözümleri; gerçek zamanlı veri akışı, mobil saha uygulamaları ve raporlama ekranlarıyla birleştiriyorum. .NET, Python ve JavaScript ile ölçeklenebilir uygulamalar geliştiriyor, kullanıcıların ihtiyacını dinleyip geri bildirimle sürekli iyileştiriyorum. Bugüne kadar 20'den fazla proje geliştirdim; bunların 14'ü canlı ortamda aktif olarak kullanılıyor.</p>
           <div class="intro-ctas">
             <a class="cta primary" href="#projects">Projelerimi incele ↓</a>
             <a class="cta" href="#contact">İletişime geç</a>
@@ -976,7 +1160,7 @@
 
         <div class="stat-row reveal-stagger">
           <div class="stat-card"><div class="stat-num" data-count="20" data-suffix="+">0</div><div class="stat-label">Tamamlanan proje</div></div>
-          <div class="stat-card"><div class="stat-num" data-count="6">0</div><div class="stat-label">Canlıda çalışan uygulama</div></div>
+          <div class="stat-card"><div class="stat-num" data-count="14">0</div><div class="stat-label">Canlıda çalışan proje</div></div>
           <div class="stat-card"><div class="stat-num" data-count="92" data-suffix="%">0%</div><div class="stat-label">Görsel denetim doğruluğu</div></div>
           <div class="stat-card"><div class="stat-num" data-count="88" data-suffix="%">0%</div><div class="stat-label">Ürün tanıma doğruluğu</div></div>
         </div>
@@ -984,8 +1168,32 @@
 
       <div class="skill-block reveal">
         <div class="skill-head">Temel yetkinlikler</div>
-        <div class="skill-cloud">
-          <span class="hl">Yapay Zekâ Uygulamaları</span><span class="hl">Bilgisayarlı Görü</span><span>Derin Öğrenme</span><span>Nesne Tespiti &amp; Takibi</span><span>OCR</span><span class="hl">LLM &amp; RAG</span><span class="hl">Full-Stack Web Geliştirme</span><span class="hl">Mobil Uygulama Geliştirme</span><span>REST API Geliştirme</span><span>Gerçek Zamanlı Uygulamalar</span><span class="hl">Veritabanı Tasarımı</span><span>Raporlama &amp; Veri Analitiği</span><span>Yazılım Mimarisi</span><span>Kimlik Doğrulama &amp; Yetkilendirme</span><span>Test Otomasyonu</span><span>Sürüm Yönetimi &amp; Dağıtım</span><span>Kullanıcı Odaklı Tasarım</span><span>Gereksinim Analizi</span><span>Analitik Problem Çözme</span>
+        <div class="skill-groups">
+          <div class="sg"><span class="sg-ico">◎</span><div><h4>Yapay Zekâ</h4><p>Bilgisayarlı görü, nesne tespiti ve takibi, OCR, derin öğrenme, LLM ve RAG</p></div></div>
+          <div class="sg"><span class="sg-ico">▣</span><div><h4>Uygulama Geliştirme</h4><p>Full-stack web, mobil uygulama, REST API ve gerçek zamanlı uygulamalar</p></div></div>
+          <div class="sg"><span class="sg-ico">⛁</span><div><h4>Veri & Mimari</h4><p>Veritabanı tasarımı, raporlama ve veri analitiği, yazılım mimarisi, yetkilendirme</p></div></div>
+          <div class="sg"><span class="sg-ico">✓</span><div><h4>Kalite & Süreç</h4><p>Test otomasyonu, sürüm yönetimi, gereksinim analizi, kullanıcı odaklı tasarım</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EĞİTİM ================= -->
+  <section id="education">
+    <div class="container">
+      <div class="section-eyebrow reveal">Eğitim &amp; Diller</div>
+      <h2 class="section-title reveal">Akademik <em>geçmişim</em></h2>
+
+      <div class="edu-grid">
+        <div class="edu-card reveal">
+          <h3>Yazılım Mühendisliği</h3>
+          <div class="edu-school">Burdur Mehmet Akif Ersoy Üniversitesi</div>
+          <div class="edu-period">Ağustos 2020 — Temmuz 2024 · Burdur, Türkiye</div>
+          <span class="edu-gpa">Mezuniyet GNO — 3.12 / 4.0</span>
+        </div>
+        <div class="reveal">
+          <div class="lang-row"><span class="lang-name">Türkçe</span><span class="lang-level">Ana dil</span></div>
+          <div class="lang-row"><span class="lang-name">İngilizce</span><span class="lang-level">Teknik yeterlilik &amp; profesyonel araştırma — Orta (B1)</span></div>
         </div>
       </div>
     </div>
@@ -1199,6 +1407,7 @@
       <div class="section-eyebrow reveal">Teknolojiler</div>
       <h2 class="section-title reveal">Kullandığım <em>diller &amp; araçlar</em></h2>
       <p class="tech-intro reveal">En çok kullandıklarım <span class="tk-key-sample">vurgulu</span> gösterilmiştir.</p>
+      <span class="swipe-note">Kaydırarak inceleyin →</span>
       <div class="tech-grid reveal-stagger">
         <div class="tech-panel-card">
           <div class="tp-head"><span class="tp-ico">&lt;/&gt;</span><h3>Diller</h3></div>
@@ -1253,6 +1462,7 @@
     <div class="container">
       <div class="section-eyebrow reveal">Yaklaşımım</div>
       <h2 class="section-title reveal">Bir uygulamayı <em>nasıl geliştiriyorum</em></h2>
+      <span class="swipe-note">Kaydırarak inceleyin →</span>
       <div class="step-grid reveal-stagger">
         <div class="step"><div class="step-n">1</div><h3>İhtiyacı anlamak</h3><p>Uygulamayı kullanacak kişilerle konuşup asıl sorunu ve iş akışını netleştiriyorum.</p></div>
         <div class="step"><div class="step-n">2</div><h3>Veri &amp; model</h3><p>Veriyi topluyor, etiketliyor ve gerekiyorsa YOLO, OCR ya da LLM tabanlı modeli eğitiyorum.</p></div>
@@ -1263,26 +1473,7 @@
     </div>
   </section>
 
-  <!-- ================= EĞİTİM ================= -->
-  <section id="education">
-    <div class="container">
-      <div class="section-eyebrow reveal">Eğitim &amp; Diller</div>
-      <h2 class="section-title reveal">Akademik <em>geçmişim</em></h2>
 
-      <div class="edu-grid">
-        <div class="edu-card reveal">
-          <h3>Yazılım Mühendisliği</h3>
-          <div class="edu-school">Burdur Mehmet Akif Ersoy Üniversitesi</div>
-          <div class="edu-period">Ağustos 2020 — Temmuz 2024 · Burdur, Türkiye</div>
-          <span class="edu-gpa">Mezuniyet GNO — 3.12 / 4.0</span>
-        </div>
-        <div class="reveal">
-          <div class="lang-row"><span class="lang-name">Türkçe</span><span class="lang-level">Ana dil</span></div>
-          <div class="lang-row"><span class="lang-name">İngilizce</span><span class="lang-level">Teknik yeterlilik &amp; profesyonel araştırma — Orta (B1)</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ================= SERTİFİKALAR ================= -->
   <section id="certificates">
@@ -1290,6 +1481,7 @@
       <div class="section-eyebrow reveal">Sertifikalar</div>
       <h2 class="section-title reveal">Eğitimler &amp; <em>başarılar</em></h2>
 
+      <span class="swipe-note">Kaydırarak inceleyin →</span>
       <div class="cert-grid reveal-stagger">
 
         <div class="cert-card">
@@ -1379,6 +1571,12 @@
     <span>Yapay Zekâ &amp; Yazılım Mühendisi</span>
   </footer>
 
+  <nav class="m-dock" aria-label="Hızlı iletişim">
+    <a href="mailto:lnkapusuz@gmail.com" aria-label="E-posta"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    <a href="https://linkedin.com/in/aleyna-kapusuz-6ba953226" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.5 9.5v8M6.5 6.5v.01M10.5 17.5v-5a2.5 2.5 0 0 1 5 0v5M10.5 10v7.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></a>
+    <a href="https://github.com/AleynaKapusuz?tab=repositories" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="dock-cta" href="#contact">İletişime geç</a>
+  </nav>
 <script>
   // ---- Nav linkleri: garanti aynı-sayfa kaydırma ----
   document.querySelectorAll('.nav-links a[href^="#"]').forEach(link => {
@@ -1417,6 +1615,36 @@
     });
   }
 
+
+
+  // ---- Telefon: proje detay aç/kapa ----
+  document.querySelectorAll('.proj-row').forEach(row=>{
+    const tag=row.querySelector('.proj-tagline'); if(!tag) return;
+    const b=document.createElement('button'); b.type='button'; b.className='pd-toggle'; b.textContent='Detayları gör';
+    tag.after(b);
+    b.addEventListener('click',()=>{ const o=row.classList.toggle('open'); b.textContent=o?'Detayları gizle':'Detayları gör'; });
+  });
+
+
+  // ---- Telefon: kart sayacı, noktalar, alt çubuk ----
+  (function(){
+    const strip=document.querySelector('.m-cards'); const dots=document.getElementById('mDots');
+    if(strip&&dots){
+      const cards=[...strip.querySelectorAll('.m-card')];
+      document.getElementById('mTot').textContent=cards.length;
+      cards.forEach(()=>dots.appendChild(document.createElement('i')));
+      const upd=()=>{ const r=strip.getBoundingClientRect(); let best=0,bd=1e9;
+        cards.forEach((c,i)=>{ const d=Math.abs(c.getBoundingClientRect().left-r.left-22); if(d<bd){bd=d;best=i;} });
+        [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===best)); document.getElementById('mIdx').textContent=best+1; };
+      strip.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true}); upd();
+    }
+    const dock=document.querySelector('.m-dock'), contact=document.getElementById('contact');
+    if(dock){
+      const onS=()=>{ const y=window.scrollY; const cTop=contact?contact.getBoundingClientRect().top:1e9;
+        dock.classList.toggle('show', y>window.innerHeight*0.6 && cTop>window.innerHeight*0.8); };
+      window.addEventListener('scroll',onS,{passive:true}); onS();
+    }
+  })();
 
   // ---- Telefon menüsü ----
   (function(){
