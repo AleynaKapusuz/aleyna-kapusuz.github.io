@@ -1665,7 +1665,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;back
         .ys-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:24px}
         .ys-btn{display:inline-block;padding:12px 22px;border-radius:40px;background:linear-gradient(135deg,#f6e0b0,#d4ab66);color:#1b1408!important;font-weight:700;text-decoration:none!important}.ys-btn:hover{filter:brightness(1.08)}
         .ys-live{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#7dffb0}.ys-live:before{content:"";width:8px;height:8px;border-radius:50%;background:#46f08c;box-shadow:0 0 8px #46f08c;animation:ysPulse 1.6s infinite alternate}
-        .ys-prog{height:3px;background:#ffffff1a;border-radius:3px;margin-top:26px;overflow:hidden;max-width:440px}.ys-prog i{display:block;height:100%;width:0;background:var(--glow);animation:ysFill 4.2s linear forwards}.ys.stop .ys-prog i{animation-play-state:paused}
+        .ys-prog{height:3px;background:#ffffff1a;border-radius:3px;margin-top:26px;overflow:hidden;max-width:440px}.ys-prog i{display:block;height:100%;width:0;background:var(--glow);animation:ysFill var(--ys-sure,4.2s) linear forwards}.ys.stop .ys-prog i{animation-play-state:paused}
         .ys-swap{animation:ysIn .55s ease both}
         .ys-flow{position:relative;height:clamp(320px,28vw,430px);display:grid;place-items:center;perspective:1400px;touch-action:pan-y}
         .ys-card{position:absolute;width:clamp(170px,15vw,240px);aspect-ratio:2/3;transition:transform .8s cubic-bezier(.21,.75,.21,1),opacity .6s,filter .6s;transform:translateX(var(--dx)) translateY(var(--dy)) rotateY(var(--ry)) scale(var(--sz));z-index:var(--z);filter:brightness(var(--br));opacity:var(--op)}
@@ -2191,7 +2191,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;back
     <div class="bg-particles"><span style="left:15%;top:30%;"></span><span style="left:75%;top:25%;"></span><span style="left:50%;top:75%;"></span></div>
     <div class="container">
       <div class="k-ilet reveal">
-        <div><div class="k-ust">İletişim</div><h2 class="contact-title">Birlikte <em>çalışalım</em></h2></div>
+        <div><h2 class="contact-title">İletişim</h2></div>
         <div class="k-bag"><a href="https://linkedin.com/in/aleyna-kapusuz-6ba953226" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/AleynaKapusuz?tab=repositories" target="_blank" rel="noopener">GitHub ↗</a><a class="k-mail" href="mailto:lnkapusuz@gmail.com">lnkapusuz@gmail.com ↗</a></div>
       </div>
       <div class="contact-rows reveal-stagger" hidden>
@@ -2541,7 +2541,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;back
     cards.forEach((c,j)=>{const d=(j-at+n+Math.floor(n/2))%n-Math.floor(n/2),k=Math.abs(d);
       const v={dx:d*w+'%',dy:k*3+'%',ry:-d*15+'deg',sz:Math.max(.5,1-k*.14),z:10-k,br:1-Math.min(k,3)*.17,op:k>2?0:1};
       for(const x in v)c.style.setProperty('--'+x,v[x]);c.style.pointerEvents=k>2?'none':'';c.tabIndex=k>2?-1:0});
-    dots.forEach((d,j)=>d.classList.toggle('on',j===at));
+    dots.forEach((d,j)=>d.classList.toggle('on',j===at));if(window.__ysPlan)__ysPlan();
     const p=P[at];
     side.innerHTML=`<div class="ys-swap"><div class="ys-no">${esc(p.no)}</div><div class="ys-kat">${esc(p.kategori)}</div><h3>${esc(p.baslik)}</h3><p>${esc(p.ozet)}</p><div class="ys-chips">${(p.etiketler||[]).slice(0,5).map(t=>'<span>'+esc(t)+'</span>').join('')}</div><div class="ys-row"><a class="ys-btn" href="${url(p)}">Projeyi incele ↗</a>${p.canli?'<span class="ys-live">Canlıda</span>':''}</div>${stop?'':'<div class="ys-prog"><i></i></div>'}</div>`;
   }
@@ -2556,8 +2556,10 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;back
   root.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(at+(e.key==='ArrowRight'?1:-1))}});
   const list=document.querySelector('.proj-rows');
   root.querySelector('.ys-list').onclick=function(){const g=list.classList.toggle('ys-gizli');this.textContent=g?'Liste olarak göster ↓':'Listeyi gizle ↑';if(!g){list.querySelectorAll('.reveal').forEach(r=>r.classList.add('in-view'));list.scrollIntoView({behavior:'smooth',block:'start'})}};
-  setInterval(()=>{const r=root.getBoundingClientRect();if(!stop&&!hover&&!document.hidden&&r.top<innerHeight&&r.bottom>0&&!root.querySelector(':focus-visible'))go(at+1)},4200);
-  addEventListener('resize',draw);sync();draw();
+  /* süre: telefonda daha uzun; çubuk dolunca değişir, elle geçişte sayaç baştan başlar */
+  const SURE=innerWidth<800?7000:4200;root.style.setProperty('--ys-sure',SURE+'ms');
+  let tm=null;window.__ysPlan=()=>{clearTimeout(tm);tm=setTimeout(function adim(){const r=root.getBoundingClientRect();if(!stop&&!hover&&!document.hidden&&r.top<innerHeight&&r.bottom>0&&!root.querySelector(':focus-visible'))go(at+1);else tm=setTimeout(adim,1000)},SURE)};
+  let sonW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==sonW){sonW=innerWidth;draw()}});sync();draw();
 })();
 </script>
 <script>
