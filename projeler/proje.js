@@ -201,7 +201,7 @@
 
 /* Üst menü: ana sayfadakiyle aynı, her proje sayfasında */
 (function () {
-  const bolum = [["about", "Hakkımda"], ["projects", "Projeler"], ["model", "Yapay zekâ"], ["process", "Yaklaşımım"], ["education", "Eğitim"], ["experience", "Deneyim"], ["tech", "Teknolojiler"], ["certificates", "Sertifikalar"], ["contact", "İletişim"]];
+  const bolum = [["about", "Hakkımda"], ["projects", "Projeler"], ["process", "Yaklaşımım"], ["model", "Yapay zekâ"], ["education", "Eğitim"], ["experience", "Deneyim"], ["tech", "Teknolojiler"], ["certificates", "Sertifikalar"], ["contact", "İletişim"]];
   const nav = document.createElement("nav");
   nav.className = "menu";
   nav.innerHTML = `<div class="menu-ic"><a class="menu-ad" href="../index.html">AK<span>.</span></a>
